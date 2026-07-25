@@ -1,0 +1,192 @@
+<title>Кермо — Політика приватності</title>
+<style>
+  :root {
+    --ground: #F7F9FC; --surface: #FFFFFF; --surface-2: #F1F5FA; --border: #E1E7F0;
+    --border-strong: #CDD6E4; --ink: #101A2B; --ink-soft: #3C4A60; --muted: #6B7889;
+    --accent: #0A84FF; --accent-soft: #E8F1FF; --done: #12946A;
+    --shadow: 0 1px 2px rgba(16,26,43,.04), 0 8px 24px rgba(16,26,43,.06);
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0B121D; --surface: #131D2B; --surface-2: #1B2736; --border: #263447;
+      --border-strong: #33455C; --ink: #EAF0F8; --ink-soft: #B7C3D4; --muted: #7F8CA0;
+      --accent: #4AA3FF; --accent-soft: #16283F; --done: #3FCE96;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #F7F9FC; --surface: #FFFFFF; --surface-2: #F1F5FA; --border: #E1E7F0;
+    --border-strong: #CDD6E4; --ink: #101A2B; --ink-soft: #3C4A60; --muted: #6B7889;
+    --accent: #0A84FF; --accent-soft: #E8F1FF; --done: #12946A;
+    --shadow: 0 1px 2px rgba(16,26,43,.04), 0 8px 24px rgba(16,26,43,.06);
+  }
+  :root[data-theme="dark"] {
+    --ground: #0B121D; --surface: #131D2B; --surface-2: #1B2736; --border: #263447;
+    --border-strong: #33455C; --ink: #EAF0F8; --ink-soft: #B7C3D4; --muted: #7F8CA0;
+    --accent: #4AA3FF; --accent-soft: #16283F; --done: #3FCE96;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 44px 24px 88px; }
+
+  .top { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+  .glyph {
+    width: 46px; height: 46px; border-radius: 11px; flex: none;
+    background: linear-gradient(160deg, #2AA0FF, #0A84FF);
+    display: grid; place-items: center; box-shadow: var(--shadow);
+  }
+  .glyph svg { width: 30px; height: 30px; }
+  .top h1 { font-size: 19px; margin: 0; letter-spacing: -.01em; }
+  .top .app { font-size: 13px; color: var(--muted); margin-top: 1px; }
+
+  .meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+    padding-bottom: 22px; margin-bottom: 30px; border-bottom: 1px solid var(--border);
+  }
+  .eff { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .langs { margin-left: auto; display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 2px; }
+  .langs button {
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; border: none;
+    background: none; color: var(--muted); padding: 5px 13px; border-radius: 6px; transition: .15s;
+  }
+  .langs button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(16,26,43,.08); }
+  .langs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .tldr {
+    background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+    border-radius: 13px; padding: 16px 18px; margin-bottom: 32px;
+    display: flex; gap: 12px; font-size: 14.5px; color: var(--ink-soft);
+  }
+  .tldr svg { flex: none; width: 20px; height: 20px; color: var(--accent); margin-top: 1px; }
+  .tldr b { color: var(--ink); font-weight: 600; }
+
+  h2 { font-size: 16px; margin: 30px 0 8px; letter-spacing: -.01em; }
+  h2:first-of-type { margin-top: 0; }
+  p { margin: 0 0 12px; font-size: 15px; color: var(--ink-soft); max-width: 62ch; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .mail { font-family: var(--mono); font-size: 13.5px; }
+
+  .foot { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+
+  [data-lang] { display: none; }
+  [data-lang].active { display: block; }
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div class="glyph" aria-hidden="true">
+      <svg viewBox="0 0 30 30" fill="none">
+        <circle cx="15" cy="15" r="11" stroke="#fff" stroke-width="2.6"/>
+        <path d="M15 15l6.5-6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="2.1" fill="#fff"/>
+      </svg>
+    </div>
+    <div>
+      <h1 data-lang="uk" class="active">Політика приватності</h1>
+      <h1 data-lang="en">Privacy Policy</h1>
+      <div class="app">Кермо · Kermo</div>
+    </div>
+  </div>
+
+  <div class="meta">
+    <span class="eff"><span data-lang="uk" class="active" style="display:inline">Дата набрання чинності:</span><span data-lang="en" style="display:inline">Effective date:</span> 20.07.2026</span>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set="uk" aria-pressed="true">Українська</button>
+      <button type="button" data-set="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <div class="tldr">
+    <svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5l6 2.5v4.5c0 3.6-2.5 6.5-6 8-3.5-1.5-6-4.4-6-8V5l6-2.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 10l2 2 4-4.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <span data-lang="uk" class="active"><b>Коротко:</b> застосунок не збирає, не передає й не зберігає ваші дані на жодному сервері. Усе лишається на вашому пристрої.</span>
+      <span data-lang="en"><b>In short:</b> the app does not collect, transmit, or store your data on any server. Everything stays on your device.</span>
+    </div>
+  </div>
+
+  <!-- UK -->
+  <div data-lang="uk" class="active">
+    <p><strong>Кермо</strong> створено з повагою до вашої приватності.</p>
+
+    <h2>Які дані обробляє застосунок</h2>
+    <p>Уся інформація, яку ви вводите (дані авто, заправки, витрати, нагадування), зберігається <strong>лише локально на вашому пристрої</strong> засобами системи. Ми не маємо до неї доступу.</p>
+
+    <h2>Передача даних третім особам</h2>
+    <p>Жодних. Застосунок працює повністю офлайн і не робить мережевих запитів. Ми не використовуємо аналітику, рекламу чи трекери.</p>
+
+    <h2>Сповіщення</h2>
+    <p>Якщо ви вмикаєте нагадування, застосунок створює <strong>локальні сповіщення</strong> на вашому пристрої. Вони не залишають пристрій.</p>
+
+    <h2>Резервні копії</h2>
+    <p>Ваші дані можуть потрапити в резервну копію iCloud чи iTunes, якщо ви увімкнули резервне копіювання пристрою в налаштуваннях iOS. Цим керуєте ви й Apple, а не Кермо.</p>
+
+    <h2>Видалення даних</h2>
+    <p>Видалення застосунку остаточно стирає всі його дані з пристрою.</p>
+
+    <h2>Діти</h2>
+    <p>Застосунок не призначений для збору даних від будь-кого, зокрема дітей, оскільки взагалі не збирає даних.</p>
+
+    <h2>Зміни</h2>
+    <p>Якщо політика зміниться, оновлену версію буде розміщено за цим самим посиланням.</p>
+
+    <h2>Контакт</h2>
+    <p>Питання: <a class="mail" href="mailto:makstimchenk@gmail.com">makstimchenk@gmail.com</a></p>
+  </div>
+
+  <!-- EN -->
+  <div data-lang="en">
+    <p><strong>Kermo</strong> is built with respect for your privacy.</p>
+
+    <h2>Data the app processes</h2>
+    <p>Everything you enter (car details, fill-ups, expenses, reminders) is stored <strong>only locally on your device</strong> using system storage. We have no access to it.</p>
+
+    <h2>Sharing with third parties</h2>
+    <p>None. The app works fully offline and makes no network requests. We use no analytics, ads, or trackers.</p>
+
+    <h2>Notifications</h2>
+    <p>If you enable reminders, the app schedules <strong>local notifications</strong> on your device. They never leave the device.</p>
+
+    <h2>Backups</h2>
+    <p>Your data may be included in an iCloud or iTunes backup if you have enabled device backups in iOS settings. This is controlled by you and Apple, not by Kermo.</p>
+
+    <h2>Deleting your data</h2>
+    <p>Deleting the app permanently removes all of its data from your device.</p>
+
+    <h2>Children</h2>
+    <p>The app is not designed to collect data from anyone, including children, because it collects no data at all.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the updated version will be posted at this same URL.</p>
+
+    <h2>Contact</h2>
+    <p>Questions: <a class="mail" href="mailto:makstimchenk@gmail.com">makstimchenk@gmail.com</a></p>
+  </div>
+
+  <div class="foot">
+    <span data-lang="uk" class="active">© 2026 Кермо. Застосунок для обліку витрат на авто.</span>
+    <span data-lang="en">© 2026 Kermo. A car expense tracking app.</span>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.langs button');
+    function setLang(lang) {
+      document.querySelectorAll('[data-lang]').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-set') === lang ? 'true' : 'false');
+      });
+      document.documentElement.lang = lang;
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+    });
+  })();
+</script>
