@@ -75,6 +75,7 @@
 
   [data-lang] { display: none; }
   [data-lang].active { display: block; }
+  span[data-lang].active { display: inline; }
 </style>
 
 <div class="wrap">
@@ -94,7 +95,7 @@
   </div>
 
   <div class="meta">
-    <span class="eff"><span data-lang="uk" class="active" style="display:inline">Дата набрання чинності:</span><span data-lang="en" style="display:inline">Effective date:</span> 20.07.2026</span>
+    <span class="eff"><span data-lang="uk" class="active">Дата набрання чинності:</span><span data-lang="en">Effective date:</span> 20.07.2026</span>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-set="uk" aria-pressed="true">Українська</button>
       <button type="button" data-set="en" aria-pressed="false">English</button>
