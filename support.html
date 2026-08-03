@@ -59,17 +59,31 @@
   .cta {
     background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
     border-radius: 13px; padding: 18px; margin-bottom: 32px;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
   }
-  .cta svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
-  .cta .text { flex: 1 1 240px; font-size: 14.5px; color: var(--ink-soft); }
-  .cta .text b { color: var(--ink); font-weight: 600; }
-  .cta a.btn {
-    flex: none; display: inline-block; background: var(--accent); color: #fff;
-    font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 9px;
-    text-decoration: none; box-shadow: var(--shadow);
+  .cta .lede { display: flex; gap: 12px; font-size: 14.5px; color: var(--ink-soft); }
+  .cta .lede svg { flex: none; width: 20px; height: 20px; color: var(--accent); margin-top: 1px; }
+  .cta .lede b { color: var(--ink); font-weight: 600; }
+
+  .addr {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin-top: 14px; padding: 10px 10px 10px 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
   }
-  .cta a.btn:hover { text-decoration: none; filter: brightness(1.06); }
+  .addr a {
+    flex: 1 1 auto; font-family: var(--mono); font-size: 14px; font-weight: 600;
+    color: var(--ink); word-break: break-all;
+  }
+  .addr a:hover { color: var(--accent); text-decoration: none; }
+  .addr button {
+    flex: none; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    background: var(--accent); color: #fff; border: none;
+    padding: 8px 15px; border-radius: 8px; transition: .15s;
+  }
+  .addr button:hover { filter: brightness(1.06); }
+  .addr button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .addr button.done { background: var(--done); }
+  .addr button .ok, .addr button.done .label { display: none; }
+  .addr button.done .ok { display: inline; }
 
   h2 { font-size: 16px; margin: 30px 0 8px; letter-spacing: -.01em; }
   h2:first-of-type { margin-top: 0; }
@@ -113,14 +127,20 @@
   </div>
 
   <div class="cta">
-    <svg viewBox="0 0 20 20" fill="none"><path d="M2.5 5.5A2 2 0 014.5 3.5h11a2 2 0 012 2v9a2 2 0 01-2 2h-11a2 2 0 01-2-2v-9z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 5.5l7 5.5 7-5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="text">
-      <span data-lang="uk" class="active"><b>Маєте питання чи знайшли помилку?</b> Напишіть нам — допоможемо.</span>
-      <span data-lang="en"><b>Have a question or found a bug?</b> Drop us a line — we'll help.</span>
+    <div class="lede">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M2.5 5.5A2 2 0 014.5 3.5h11a2 2 0 012 2v9a2 2 0 01-2 2h-11a2 2 0 01-2-2v-9z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3 5.5l7 5.5 7-5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <span data-lang="uk" class="active"><b>Маєте питання чи знайшли помилку?</b> Напишіть нам на цю адресу — допоможемо.</span>
+        <span data-lang="en"><b>Have a question or found a bug?</b> Write to us at this address — we'll help.</span>
+      </div>
     </div>
-    <a class="btn" href="mailto:makstimchenk@gmail.com?subject=%D0%9F%D1%80%D0%BE%D0%B1%D1%96%D0%B3%20%E2%80%94%20%D0%BF%D1%96%D0%B4%D1%82%D1%80%D0%B8%D0%BC%D0%BA%D0%B0">
-      <span data-lang="uk" class="active">Написати нам</span><span data-lang="en">Email us</span>
-    </a>
+    <div class="addr">
+      <a href="mailto:makstimchenk@gmail.com?subject=%D0%9F%D1%80%D0%BE%D0%B1%D1%96%D0%B3%20%E2%80%94%20%D0%BF%D1%96%D0%B4%D1%82%D1%80%D0%B8%D0%BC%D0%BA%D0%B0">makstimchenk@gmail.com</a>
+      <button type="button" id="copy" data-copy="makstimchenk@gmail.com">
+        <span class="label"><span data-lang="uk" class="active">Копіювати</span><span data-lang="en">Copy</span></span>
+        <span class="ok"><span data-lang="uk" class="active">Скопійовано</span><span data-lang="en">Copied</span></span>
+      </button>
+    </div>
   </div>
 
   <!-- UK -->
@@ -183,6 +203,41 @@
     }
     buttons.forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+    });
+
+    var copy = document.getElementById('copy');
+    var timer;
+    function legacy(text) {
+      var field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(field);
+      return ok ? Promise.resolve() : Promise.reject();
+    }
+    // The Clipboard API is missing on older browsers and denied in some
+    // embedded views, so fall back to the textarea trick either way.
+    function put(text) {
+      if (!navigator.clipboard) return legacy(text);
+      return navigator.clipboard.writeText(text).catch(function () { return legacy(text); });
+    }
+    copy.addEventListener('click', function () {
+      put(copy.getAttribute('data-copy')).then(function () {
+        copy.classList.add('done');
+        clearTimeout(timer);
+        timer = setTimeout(function () { copy.classList.remove('done'); }, 2000);
+      }).catch(function () {
+        // Nothing worked — select the address so it can be copied by hand.
+        var range = document.createRange();
+        range.selectNodeContents(document.querySelector('.addr a'));
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      });
     });
   })();
 </script>
